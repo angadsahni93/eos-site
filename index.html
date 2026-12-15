@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eos — Coming soon</title>
+<style>
+  :root { --ink:#f6eefc; --gold:#f4b85f; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body {
+    display:grid; place-items:center; min-height:100vh; padding:24px;
+    color:var(--ink); text-align:center;
+    font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* Eos logo (vector = crisp at any size) as the full-page background */
+    background:url('eos-sunrise.svg') center/cover no-repeat fixed, #241a52;
+  }
+  /* frosted panel keeps the text legible over any part of the sunrise */
+  .card {
+    padding:34px 40px; border-radius:20px;
+    background:rgba(20,12,45,.34);
+    border:1px solid rgba(255,255,255,.14);
+    backdrop-filter:blur(5px);
+    box-shadow:0 10px 40px rgba(0,0,0,.35);
+    /* show the sunrise first, then ease the card in */
+    opacity:0;
+    animation:card-in 1.4s ease-out 0.7s forwards;
+  }
+  @keyframes card-in {
+    from { opacity:0; transform:translateY(14px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  /* staged fade: each line eases up into place after the one before.
+     Only '0%' is defined, so each element ends at its own natural opacity. */
+  @keyframes line-in {
+    from { opacity:0; transform:translateY(10px); }
+  }
+  /* respect users who prefer no motion */
+  @media (prefers-reduced-motion: reduce) {
+    .card, .tag, .soon { animation:none; opacity:1; }
+  }
+  .eos  { margin:0; font-size:clamp(46px,13vw,104px); font-weight:800; letter-spacing:3px;
+          text-shadow:0 2px 26px rgba(0,0,0,.45); }
+  /* 2nd: the therapy line (card + Eos finish ~2.1s) */
+  .tag  { margin:16px auto 0; max-width:34ch; font-size:clamp(13px,3.2vw,15px); opacity:.9;
+          text-shadow:0 1px 12px rgba(0,0,0,.5);
+          animation:line-in 1.0s ease-out 1.0s backwards; }
+  /* 3rd: Coming Soon, last */
+  .soon { margin-top:8px; font-size:clamp(18px,4.5vw,28px); font-weight:900; color:var(--gold);
+          text-shadow:0 2px 18px rgba(0,0,0,.5);
+          animation:line-in 1.0s ease-out 2.0s backwards; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="eos">Eos</h1>
+    <p class="tag"><i>Ἠώς</i> (ēṓs) — Dawn</p>
+    <p class="tag"><b>The Platform That Accelerates Your Clinical Research</b></p>
+    <div class="soon" style="font-size: 65px;">Coming Soon!</div>
+  </main>
+</body>
+</html>
