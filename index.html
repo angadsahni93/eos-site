@@ -24,7 +24,7 @@
     box-shadow:0 10px 40px rgba(0,0,0,.35);
     /* show the sunrise first, then ease the card in */
     opacity:0;
-    animation:card-in 1.4s ease-out 0.7s forwards;
+    animation:card-in 2.3s ease-out 1.8s forwards;
   }
   @keyframes card-in {
     from { opacity:0; transform:translateY(14px); }
@@ -33,29 +33,33 @@
   /* staged fade: each line eases up into place after the one before.
      Only '0%' is defined, so each element ends at its own natural opacity. */
   @keyframes line-in {
-    from { opacity:0; transform:translateY(10px); }
+    from { opacity:0; transform:translateY(7px); }
+  }
+  @keyframes line-in1 {
+    from { opacity:0; }
   }
   /* respect users who prefer no motion */
   @media (prefers-reduced-motion: reduce) {
     .card, .tag, .soon { animation:none; opacity:1; }
   }
   .eos  { margin:0; font-size:clamp(46px,13vw,104px); font-weight:800; letter-spacing:3px;
-          text-shadow:0 2px 26px rgba(0,0,0,.45); }
-  /* 2nd: the therapy line (card + Eos finish ~2.1s) */
+          text-shadow:0 2px 26px rgba(0,0,0,.45);
+          animation:line-in 2.5s ease-out 2.5s backwards; }
+  /* 2nd: the therapy line (card + Eos finish) */
   .tag  { margin:16px auto 0; max-width:34ch; font-size:clamp(13px,3.2vw,15px); opacity:.9;
           text-shadow:0 1px 12px rgba(0,0,0,.5);
-          animation:line-in 1.0s ease-out 1.0s backwards; }
+          animation:line-in 3.0s ease-out 2.5s backwards; }
   /* 3rd: Coming Soon, last */
   .soon { margin-top:8px; font-size:clamp(18px,4.5vw,28px); font-weight:900; color:var(--gold);
           text-shadow:0 2px 18px rgba(0,0,0,.5);
-          animation:line-in 1.0s ease-out 2.0s backwards; }
+          animation:line-in1 3.9s ease-out 3.2s backwards; }
 </style>
 </head>
 <body>
   <main class="card">
     <h1 class="eos">Eos</h1>
     <p class="tag"><i>Ἠώς</i> (ēṓs) — Dawn</p>
-    <p class="tag"><b>The Platform That Accelerates Your Clinical Research</b></p>
+    <p class="tag"><b>Accelerate Your Clinical Research</b></p>
     <div class="soon" style="font-size: 65px;">Coming Soon! 🐣</div>
   </main>
 </body>
